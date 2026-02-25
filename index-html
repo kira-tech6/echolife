@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echolife - Every choice echoes into your future</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-cream: #FAF9F6;
+            --bg-white: #FFFFFF;
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E8C1;
+            --gold-dark: #B8941F;
+            --text-primary: #1A1A1A;
+            --text-secondary: #6B6B6B;
+            --text-muted: #9B9B9B;
+            --border-light: #E8E6E1;
+            --success: #2D5A4A;
+            --danger: #8B3A3A;
+            --warning: #B8860B;
+            --shadow-soft: 0 4px 20px rgba(0,0,0,0.05);
+            --shadow-medium: 0 8px 32px rgba(0,0,0,0.08);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #FAF9F6 0%, #F5F4F0 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .top-bar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .character-info {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .info-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .info-value.name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .money-display {
+            background: linear-gradient(135deg, var(--gold-light) 0%, #FFF8E7 100%);
+            border: 1px solid var(--gold-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--gold-dark);
+            font-size: 1.2rem;
+        }
+        
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            padding-bottom: 120px;
+        }
+        
+        .event-card {
+            background: var(--bg-white);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: var(--shadow-medium);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-light);
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-primary), var(--gold-light));
+        }
+        
+        .age-badge {
+            display: inline-block;
+            background: var(--gold-light);
+            color: var(--gold-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+        }
+        
+        .event-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        
+        .event-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+        
+        .decisions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .decision-btn {
+            background: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .decision-btn:hover:not(:disabled) {
+            border-color: var(--gold-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .decision-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .decision-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gold-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .decision-text {
+            flex: 1;
+        }
+        
+        .decision-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .decision-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .age-up-container {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .age-up-btn {
+            background: linear-gradient(135deg, var(--text-primary) 0%, #2D2D2D 100%);
+            color: white;
+            border: none;
+            padding: 1.25rem 3rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-medium);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        
+        .age-up-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-light);
+            padding: 1rem;
+            z-index: 100;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .nav-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        
+        .nav-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            min-width: 60px;
+            border: none;
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-secondary);
+            position: relative;
+        }
+        
+        .nav-item:hover:not(.locked) {
+            background: var(--bg-cream);
+            color: var(--text-primary);
+        }
+        
+        .nav-item.active {
+            color: var(--gold-dark);
+            background: var(--gold-light);
+        }
+        
+        .nav-item.locked {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .nav-icon {
+            font-size: 1.5rem;
+        }
+        
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .lock-icon {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 0.7rem;
+            opacity: 0.5;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(5px);
+            z-index: 200;
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            background: var(--bg-white);
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            border-radius: 24px 24px 0 0;
+            padding: 2rem;
+            overflow-y: auto;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .close-btn:hover {
+            background: var(--bg-cream);
+            color: var(--text-primary);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-item {
+            background: var(--bg-cream);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .stat-name {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .stat-bar {
+            height: 6px;
+            background: var(--border-light);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .stat-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        
+        .stat-fill.health { background: linear-gradient(90deg, #2D5A4A, #4A7C59); }
+        .stat-fill.happiness { background: linear-gradient(90deg, #D4AF37, #F4E8C1); }
+        .stat-fill.smarts { background: linear-gradient(90deg, #4A5568, #718096); }
+        .stat-fill.looks { background: linear-gradient(90deg, #8B6F47, #A0826D); }
+        .stat-fill.mental { background: linear-gradient(90deg, #6B5B95, #9B8FBF); }
+        .stat-fill.stress { background: linear-gradient(90deg, #8B3A3A, #B85450); }
+        
+        .phone-frame {
+            background: #1A1A1A;
+            border-radius: 40px;
+            padding: 1rem;
+            max-width: 380px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .phone-screen {
+            background: var(--bg-white);
+            border-radius: 32px;
+            overflow: hidden;
+            min-height: 600px;
+            position: relative;
+        }
+        
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 30px;
+            background: #1A1A1A;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+        
+        .phone-status {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.9);
+            position: relative;
+            z-index: 5;
+        }
+        
+        .phone-apps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding: 2rem 1.5rem;
+        }
+        
+        .phone-app {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .phone-app:hover:not(.app-locked) {
+            transform: scale(1.05);
+        }
+        
+        .app-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .app-icon.whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); }
+        .app-icon.contacts { background: linear-gradient(135deg, #4A90E2, #357ABD); }
+        .app-icon.social { background: linear-gradient(135deg, #E4405F, #C13584); }
+        .app-icon.bank { background: linear-gradient(135deg, #D4AF37, #B8941F); }
+        .app-icon.shop { background: linear-gradient(135deg, #FF6B6B, #EE5A6F); }
+        .app-icon.cars { background: linear-gradient(135deg, #4A5568, #2D3748); }
+        .app-icon.property { background: linear-gradient(135deg, #805AD5, #6B46C1); }
+        .app-icon.invest { background: linear-gradient(135deg, #38A169, #2F855A); }
+        .app-icon.travel { background: linear-gradient(135deg, #4299E1, #3182CE); }
+        .app-icon.dating { background: linear-gradient(135deg, #ED64A6, #D53F8C); }
+        
+        .app-name {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .app-locked {
+            position: relative;
+            opacity: 0.5;
+        }
+        
+        .app-locked::after {
+            content: '🔒';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-light);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gold-primary);
+            border: 3px solid var(--bg-white);
+            box-shadow: 0 0 0 2px var(--gold-primary);
+        }
+        
+        .timeline-age {
+            font-size: 0.8rem;
+            color: var(--gold-dark);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .timeline-event {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .list-item {
+            background: var(--bg-cream);
+            padding: 1.25rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .list-item:hover {
+            border-color: var(--gold-primary);
+            transform: translateX(4px);
+        }
+        
+        .item-info h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .item-info p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .item-price {
+            font-weight: 600;
+            color: var(--gold-dark);
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .form-input, .form-select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background: var(--bg-white);
+            transition: border-color 0.2s;
+        }
+        
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            background: var(--bg-white);
+            padding: 1.25rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-medium);
+            border-left: 4px solid var(--gold-primary);
+            max-width: 350px;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 150;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .notification-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #FAF9F6 0%, #F5F4F0 100%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .welcome-content {
+            text-align: center;
+            max-width: 500px;
+        }
+        
+        .welcome-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .welcome-tagline {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, var(--text-primary) 0%, #2D2D2D 100%);
+            color: white;
+            border: none;
+            padding: 1.25rem 4rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+        
+        .start-btn.secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 2px solid var(--border-light);
+            padding: 0.75rem 2rem;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        
+        .start-btn.secondary:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-dark);
+        }
+        
+        .save-code-box {
+            background: var(--bg-cream);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.8rem;
+            word-break: break-all;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+        
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .relationship-meter {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .meter-bar {
+            flex: 1;
+            height: 4px;
+            background: var(--border-light);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #E53E3E, #D4AF37, #38A169);
+            transition: width 0.3s;
+        }
+        
+        .meter-value {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        .action-btn {
+            background: var(--gold-primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .action-btn:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+        }
+        
+        .action-btn.secondary {
+            background: var(--bg-cream);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+        }
+        
+        @media (max-width: 768px) {
+            .top-bar {
+                padding: 1rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .character-info {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            
+            .event-card {
+                padding: 2rem;
+            }
+            
+            .event-title {
+                font-size: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-item {
+                padding: 0.5rem;
+                min-width: 50px;
+            }
+            
+            .nav-label {
+                font-size: 0.65rem;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+            <h1 class="welcome-title">Echolife</h1>
+            <p class="welcome-tagline">"Every choice echoes into your future."</p>
+            
+            <div id="newGameSection">
+                <input type="text" class="form-input" id="characterNameInput" placeholder="Enter your name..." style="text-align: center; max-width: 300px; margin: 0 auto 1rem; display: block;">
+                <select class="form-select" id="startLocation" style="max-width: 300px; margin: 0 auto 1rem; display: block;">
+                    <option value="New York">New York, USA</option>
+                    <option value="London">London, UK</option>
+                    <option value="Tokyo">Tokyo, Japan</option>
+                    <option value="Paris">Paris, France</option>
+                    <option value="Sydney">Sydney, Australia</option>
+                </select>
+                <button class="start-btn" onclick="startGame()">Begin Life</button>
+            </div>
+            
+            <div id="continueSection" style="display: none; margin-top: 2rem;">
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Welcome back, <span id="savedName" style="font-weight: 600; color: var(--text-primary);"></span></p>
+                <button class="start-btn" onclick="continueGame()" style="margin-bottom: 0.5rem;">Continue Life (Age <span id="savedAge"></span>)</button>
+                <br>
+                <button class="start-btn secondary" onclick="showExport()">📤 Export Save Code</button>
+                <button class="start-btn secondary" onclick="resetGame()" style="margin-left: 0.5rem;">🗑️ New Life</button>
+            </div>
+            
+            <div style="margin-top: 2rem; border-top: 1px solid var(--border-light); padding-top: 2rem;">
+                <button class="start-btn secondary" onclick="showImport()">📥 Import Save Code</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div id="importModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
+        <div style="background: white; padding: 2rem; border-radius: 24px; max-width: 400px; width: 90%;">
+            <h3 style="margin-bottom: 1rem; font-family: Cormorant Garamond;">Import Save Code</h3>
+            <textarea id="importCode" class="form-input" style="min-height: 100px; margin-bottom: 1rem;" placeholder="Paste your save code here..."></textarea>
+            <div style="display: flex; gap: 1rem;">
+                <button class="action-btn" onclick="importSave()" style="flex: 1;">Import</button>
+                <button class="action-btn secondary" onclick="closeImport()" style="flex: 1;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
+        <div style="background: white; padding: 2rem; border-radius: 24px; max-width: 400px; width: 90%;">
+            <h3 style="margin-bottom: 1rem; font-family: Cormorant Garamond;">Your Save Code</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">Copy this code to save your progress:</p>
+            <div class="save-code-box" id="exportCodeDisplay"></div>
+            <button class="action-btn" onclick="copySaveCode()" style="width: 100%; margin-bottom: 0.5rem;">📋 Copy to Clipboard</button>
+            <button class="action-btn secondary" onclick="closeExport()" style="width: 100%;">Close</button>
+        </div>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar" id="topBar" style="display: none;">
+        <div class="character-info">
+            <div class="info-item">
+                <span class="info-label">Name</span>
+                <span class="info-value name" id="displayName">-</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Age</span>
+                <span class="info-value" id="displayAge">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Location</span>
+                <span class="info-value" id="displayLocation">-</span>
+            </div>
+        </div>
+        <div class="money-display">
+            <span class="money-icon">◆</span>
+            <span id="displayMoney">$0</span>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container" id="mainContainer" style="display: none;">
+        
+        <!-- Event Card -->
+        <div class="event-card fade-in" id="eventCard">
+            <span class="age-badge" id="ageBadge">Age 0</span>
+            <h2 class="event-title" id="eventTitle">Welcome to Life</h2>
+            <p class="event-description" id="eventDescription">You have just been born. The world awaits your first breath, your first cry, your first moments of consciousness. Your parents look at you with love and hope.</p>
+        </div>
+
+        <!-- Decisions -->
+        <div class="decisions-container" id="decisionsContainer">
+            <button class="decision-btn" onclick="makeChoice('cry')">
+                <div class="decision-icon">👶</div>
+                <div class="decision-text">
+                    <div class="decision-title">Cry loudly</div>
+                    <div class="decision-desc">Let the world know you've arrived</div>
+                </div>
+            </button>
+            <button class="decision-btn" onclick="makeChoice('quiet')">
+                <div class="decision-icon">😌</div>
+                <div class="decision-text">
+                    <div class="decision-title">Stay calm</div>
+                    <div class="decision-desc">Observe your new surroundings peacefully</div>
+                </div>
+            </button>
+        </div>
+
+        <!-- Age Up Button -->
+        <div class="age-up-container">
+            <button class="age-up-btn" onclick="ageUp()">
+                Age Up ⏳
+            </button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" id="bottomNav" style="display: none;">
+        <div class="nav-container">
+            <button class="nav-item active" onclick="showTab('life')" id="nav-life">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Life</span>
+            </button>
+            <button class="nav-item locked" onclick="showTab('family')" id="nav-family" data-min-age="0">
+                <span class="nav-icon">👨‍👩‍👧</span>
+                <span class="nav-label">Family</span>
+                <span class="lock-icon" id="lock-family">🔒</span>
+            </button>
+            <button class="nav-item locked" onclick="showTab('education')" id="nav-education" data-min-age="5">
+                <span class="nav-icon">📚</span>
+                <span class="nav-label">Education</span>
+                <span class="lock-icon" id="lock-education">🔒</span>
+            </button>
+            <button class="nav-item locked" onclick="showTab('career')" id="nav-career" data-min-age="13">
+                <span class="nav-icon">💼</span>
+                <span class="nav-label">Career</span>
+                <span class="lock-icon" id="lock-career">🔒</span>
+            </button>
+            <button class="nav-item locked" onclick="showTab('assets')" id="nav-assets" data-min-age="18">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Assets</span>
+                <span class="lock-icon" id="lock-assets">🔒</span>
+            </button>
+            <button class="nav-item locked" onclick="showTab('phone')" id="nav-phone" data-min-age="13">
+                <span class="nav-icon">📱</span>
+                <span class="nav-label">Phone</span>
+                <span class="lock-icon" id="lock-phone">🔒</span>
+            </button>
+            <button class="nav-item locked" onclick="showTab('activities')" id="nav-activities" data-min-age="0">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-label">Activities</span>
+                <span class="lock-icon" id="lock-activities">🔒</span>
+            </button>
+            <button class="nav-item locked" onclick="showTab('stats')" id="nav-stats" data-min-age="0">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Stats</span>
+                <span class="lock-icon" id="lock-stats">🔒</span>
+            </button>
+            <button class="nav-item locked" onclick="showTab('timeline')" id="nav-timeline" data-min-age="0">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Timeline</span>
+                <span class="lock-icon" id="lock-timeline">🔒</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Title</h2>
+                <button class="close-btn" onclick="closeModal()">✕</button>
+            </div>
+            <div id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-title" id="notifTitle">Title</div>
+        <div class="notification-text" id="notifText">Message</div>
+    </div>
+
+    <script>
+        // Game State
+        const game = {
+            name: '',
+            age: 0,
+            location: '',
+            money: 0,
+            happiness: 50,
+            health: 100,
+            smarts: 50,
+            looks: 50,
+            mentalHealth: 80,
+            discipline: 50,
+            confidence: 50,
+            kindness: 50,
+            ambition: 50,
+            educationLevel: 'None',
+            gpa: 0,
+            jobTitle: 'Unemployed',
+            salary: 0,
+            relationshipStatus: 'Single',
+            partner: null,
+            children: [],
+            cars: [],
+            properties: [],
+            contacts: [],
+            messages: [],
+            timeline: [],
+            expenses: 0,
+            creditScore: 650,
+            stressLevel: 0,
+            yearEvents: [],
+            currentEvent: null,
+            isStudying: false,
+            universityMajor: null
+        };
+
+        // Content Database
+        const lifeEvents = {
+            0: [
+                {
+                    title: "First Breath",
+                    description: "You have just been born. The world awaits your first breath, your first cry, your first moments of consciousness. Your parents look at you with love and hope.",
+                    choices: [
+                        { id: 'cry', title: "Cry loudly", desc: "Let the world know you've arrived", effects: { confidence: 5, health: -2 } },
+                        { id: 'quiet', title: "Stay calm", desc: "Observe your new surroundings peacefully", effects: { discipline: 5, mentalHealth: 5 } }
+                    ]
+                }
+            ],
+            1: [
+                {
+                    title: "First Steps",
+                    description: "You're learning to walk. Your parents encourage you as you wobble on unsteady legs, determined to explore the world on your own two feet.",
+                    choices: [
+                        { id: 'walk', title: "Take a bold step", desc: "Risk falling but gain independence", effects: { confidence: 10, health: 5 } },
+                        { id: 'crawl', title: "Keep crawling", desc: "Play it safe for now", effects: { discipline: 5, health: 3 } }
+                    ]
+                }
+            ],
+            2: [
+                {
+                    title: "First Words",
+                    description: "Your vocabulary is expanding. Today you might say something that surprises everyone, or you might observe quietly, absorbing language like a sponge.",
+                    choices: [
+                        { id: 'speak', title: "Say 'Mama'", desc: "Delight your mother", effects: { happiness: 10, kindness: 5 } },
+                        { id: 'observe', title: "Listen quietly", desc: "Build understanding first", effects: { smarts: 10, discipline: 5 } }
+                    ]
+                }
+            ],
+            3: [
+                {
+                    title: "Preschool Begins",
+                    description: "You're starting to interact with other children. Sharing toys, taking turns, and navigating small conflicts are your daily lessons.",
+                    choices: [
+                        { id: 'share', title: "Share your toys", desc: "Make friends easily", effects: { kindness: 10, happiness: 5 } },
+                        { id: 'lead', title: "Lead the play", desc: "Take charge of activities", effects: { confidence: 10, ambition: 5 } }
+                    ]
+                }
+            ],
+            4: [
+                {
+                    title: "Imagination Blooms",
+                    description: "Your creativity is soaring. You spend hours in imaginary worlds, creating stories and adventures in your mind.",
+                    choices: [
+                        { id: 'create', title: "Draw and create", desc: "Express your imagination", effects: { smarts: 5, mentalHealth: 10 } },
+                        { id: 'play', title: "Active play", desc: "Run, jump, explore physically", effects: { health: 10, looks: 5 } }
+                    ]
+                }
+            ],
+            5: [
+                {
+                    title: "First Day of School",
+                    description: "The big day has arrived. You wear your new uniform and carry a backpack bigger than you are. The world of formal education awaits.",
+                    choices: [
+                        { id: 'excited', title: "Embrace learning", desc: "Dive into books and lessons", effects: { smarts: 15, discipline: 10 } },
+                        { id: 'nervous', title: "Make friends first", desc: "Focus on social connections", effects: { confidence: 10, happiness: 10 } }
+                    ]
+                }
+            ],
+            6: [
+                {
+                    title: "Reading Breakthrough",
+                    description: "Letters are becoming words, words are becoming sentences. You're unlocking the magic of literacy.",
+                    choices: [
+                        { id: 'read', title: "Read everything", desc: "Devour books constantly", effects: { smarts: 15, discipline: 5 } },
+                        { id: 'balance', title: "Balance play and study", desc: "Keep a healthy mix", effects: { health: 5, happiness: 10 } }
+                    ]
+                }
+            ],
+            7: [
+                {
+                    title: "School Competition",
+                    description: "There's a spelling bee coming up. Do you prepare diligently or focus on other interests?",
+                    choices: [
+                        { id: 'compete', title: "Study hard", desc: "Win the competition", effects: { smarts: 10, discipline: 10, confidence: 5 } },
+                        { id: 'skip', title: "Skip it", desc: "Focus on fun instead", effects: { happiness: 10, stressLevel: -10 } }
+                    ]
+                }
+            ],
+            8: [
+                {
+                    title: "Friendship Drama",
+                    description: "Your best friend is moving away, or perhaps there's a conflict in your friend group. Navigating emotions is getting complex.",
+                    choices: [
+                        { id: 'talk', title: "Talk it out", desc: "Communicate your feelings", effects: { mentalHealth: 10, kindness: 5 } },
+                        { id: 'new', title: "Make new friends", desc: "Expand your social circle", effects: { confidence: 10, happiness: 5 } }
+                    ]
+                }
+            ],
+            9: [
+                {
+                    title: "Academic Pressure",
+                    description: "Teachers and parents are expecting more from you. The homework load is increasing, and expectations are mounting.",
+                    choices: [
+                        { id: 'excel', title: "Excel academically", desc: "Push for top grades", effects: { smarts: 15, stressLevel: 10, discipline: 10 } },
+                        { id: 'moderate', title: "Stay moderate", desc: "Keep grades decent but live fully", effects: { happiness: 10, mentalHealth: 10, smarts: 5 } }
+                    ]
+                }
+            ],
+            10: [
+                {
+                    title: "Hobbies Emerge",
+                    description: "You're discovering what truly interests you. Whether it's sports, art, science, or music, your personality is taking shape.",
+                    choices: [
+                        { id: 'sport', title: "Join sports team", desc: "Build physical strength and teamwork", effects: { health: 15, discipline: 10, looks: 5 } },
+                        { id: 'art', title: "Pursue arts", desc: "Develop creativity and expression", effects: { smarts: 10, mentalHealth: 10, happiness: 10 } }
+                    ]
+                }
+            ],
+            11: [
+                {
+                    title: "Pre-Teen Changes",
+                    description: "Your body and mind are starting to change. New emotions, new perspectives, new challenges.",
+                    choices: [
+                        { id: 'journal', title: "Keep a journal", desc: "Process your thoughts privately", effects: { mentalHealth: 15, smarts: 5 } },
+                        { id: 'social', title: "Stay social", desc: "Navigate changes with friends", effects: { confidence: 10, happiness: 10 } }
+                    ]
+                }
+            ],
+            12: [
+                {
+                    title: "Final Primary Year",
+                    description: "You're the big kid now, preparing for the transition to secondary school. Responsibilities are growing.",
+                    choices: [
+                        { id: 'mentor', title: "Mentor younger kids", desc: "Show leadership and kindness", effects: { kindness: 15, confidence: 10 } },
+                        { id: 'prepare', title: "Prepare intensely", desc: "Get ready for next level", effects: { smarts: 15, discipline: 10, stressLevel: 5 } }
+                    ]
+                }
+            ],
+            13: [
+                {
+                    title: "Teenager Begins",
+                    description: "Welcome to adolescence. Secondary school is a new world with new rules, new people, and new opportunities for growth.",
+                    choices: [
+                        { id: 'reinvent', title: "Reinvent yourself", desc: "Try a new identity", effects: { confidence: 15, looks: 10 } },
+                        { id: 'focus', title: "Stay focused", desc: "Keep eyes on the prize", effects: { discipline: 15, smarts: 10 } }
+                    ]
+                }
+            ],
+            14: [
+                {
+                    title: "First Crush",
+                    description: "Butterflies in your stomach, daydreaming in class, checking your phone constantly. Welcome to first love.",
+                    choices: [
+                        { id: 'confess', title: "Confess feelings", desc: "Take the romantic risk", effects: { confidence: 10, happiness: 15, mentalHealth: -5 } },
+                        { id: 'wait', title: "Wait and see", desc: "Let things develop naturally", effects: { discipline: 10, mentalHealth: 10 } }
+                    ]
+                }
+            ],
+            15: [
+                {
+                    title: "Part-Time Job",
+                    description: "You want some independence. A part-time job could give you pocket money and experience, but might affect your studies.",
+                    choices: [
+                        { id: 'job', title: "Get a job", desc: "Work at local cafe", effects: { money: 2000, discipline: 10, stressLevel: 10 } },
+                        { id: 'study', title: "Focus on school", desc: "Grades come first", effects: { smarts: 15, gpa: 0.2 } }
+                    ]
+                }
+            ],
+            16: [
+                {
+                    title: "Driving License",
+                    description: "You're eligible to learn driving. Freedom on the road awaits, but so do responsibilities.",
+                    choices: [
+                        { id: 'drive', title: "Learn to drive", desc: "Get your license", effects: { confidence: 15, discipline: 5 } },
+                        { id: 'delay', title: "Wait a year", desc: "Focus on other priorities", effects: { smarts: 10, stressLevel: -10 } }
+                    ]
+                }
+            ],
+            17: [
+                {
+                    title: "University Applications",
+                    description: "Your future path is being decided. Grades matter now more than ever. Where will you go? What will you study?",
+                    choices: [
+                        { id: 'prestige', title: "Apply to top schools", desc: "Aim for the best", effects: { smarts: 10, stressLevel: 15, ambition: 15 } },
+                        { id: 'safe', title: "Safe choices", desc: "Ensure acceptance", effects: { mentalHealth: 10, happiness: 10 } }
+                    ]
+                }
+            ],
+            18: [
+                {
+                    title: "Graduation Day",
+                    description: "You've finished secondary school. The world is opening up. University, work, travel - the choice is yours.",
+                    choices: [
+                        { id: 'university', title: "Go to University", desc: "Pursue higher education", effects: { smarts: 20, discipline: 10, gpa: 4.0 } },
+                        { id: 'work', title: "Start working", desc: "Enter the workforce", effects: { money: 5000, confidence: 15 } },
+                        { id: 'travel', title: "Gap year", desc: "Explore the world first", effects: { happiness: 20, smarts: 10, money: -3000 } }
+                    ]
+                }
+            ]
+        };
+
+        const universityMajors = [
+            { name: 'Medicine', salary: 180000, stress: 30, smartsReq: 80 },
+            { name: 'Law', salary: 150000, stress: 25, smartsReq: 75 },
+            { name: 'Engineering', salary: 120000, stress: 20, smartsReq: 70 },
+            { name: 'Business', salary: 100000, stress: 20, smartsReq: 60 },
+            { name: 'Computer Science', salary: 130000, stress: 15, smartsReq: 65 },
+            { name: 'Arts', salary: 60000, stress: 10, smartsReq: 50 }
+        ];
+
+        const jobs = {
+            partTime: [
+                { title: 'Cashier', salary: 15000, stress: 5 },
+                { title: 'Waiter', salary: 18000, stress: 8 },
+                { title: 'Delivery', salary: 20000, stress: 10 },
+                { title: 'Babysitter', salary: 16000, stress: 4 }
+            ],
+            entry: [
+                { title: 'Assistant', salary: 35000, stress: 10 },
+                { title: 'Sales Rep', salary: 40000, stress: 15 },
+                { title: 'Intern', salary: 30000, stress: 8 }
+            ],
+            mid: [
+                { title: 'Engineer', salary: 85000, stress: 20 },
+                { title: 'Doctor', salary: 180000, stress: 30 },
+                { title: 'Lawyer', salary: 140000, stress: 25 },
+                { title: 'Accountant', salary: 75000, stress: 18 },
+                { title: 'Architect', salary: 90000, stress: 22 }
+            ],
+            high: [
+                { title: 'Manager', salary: 120000, stress: 25 },
+                { title: 'CEO', salary: 300000, stress: 40 },
+                { title: 'Business Owner', salary: 250000, stress: 35 },
+                { title: 'Investor', salary: 200000, stress: 30 },
+                { title: 'Celebrity', salary: 400000, stress: 35 }
+            ]
+        };
+
+        const randomEvents = [
+            { type: 'positive', title: 'Inheritance', text: 'A relative left you money.', effect: () => { game.money += 50000; return 'Received $50,000'; } },
+            { type: 'positive', title: 'Promotion', text: 'Your hard work paid off!', effect: () => { game.salary = Math.floor(game.salary * 1.2); return 'Salary increased by 20%'; } },
+            { type: 'negative', title: 'Car Accident', text: 'You had a minor accident.', effect: () => { game.health -= 10; game.money -= 5000; return 'Health -10, Money -$5,000'; } },
+            { type: 'positive', title: 'Lottery Win', text: 'You won a small prize!', effect: () => { game.money += 1000; return 'Received $1,000'; } },
+            { type: 'negative', title: 'Business Failure', text: 'An investment went bad.', effect: () => { game.money = Math.floor(game.money * 0.9); return 'Lost 10% of savings'; } },
+            { type: 'neutral', title: 'Family Conflict', text: 'Tension with relatives.', effect: () => { game.mentalHealth -= 10; return 'Mental Health -10'; } }
+        ];
+
+        // SAVE SYSTEM FUNCTIONS
+        
+        function saveGame() {
+            const saveData = {
+                name: game.name,
+                age: game.age,
+                location: game.location,
+                money: game.money,
+                happiness: game.happiness,
+                health: game.health,
+                smarts: game.smarts,
+                looks: game.looks,
+                mentalHealth: game.mentalHealth,
+                discipline: game.discipline,
+                confidence: game.confidence,
+                kindness: game.kindness,
+                ambition: game.ambition,
+                educationLevel: game.educationLevel,
+                gpa: game.gpa,
+                jobTitle: game.jobTitle,
+                salary: game.salary,
+                relationshipStatus: game.relationshipStatus,
+                partner: game.partner,
+                children: game.children,
+                cars: game.cars,
+                properties: game.properties,
+                contacts: game.contacts,
+                timeline: game.timeline,
+                creditScore: game.creditScore,
+                stressLevel: game.stressLevel,
+                isStudying: game.isStudying,
+                universityMajor: game.universityMajor
+            };
+            localStorage.setItem('echolife_save', JSON.stringify(saveData));
+            console.log('Game saved');
+        }
+
+        function loadGame() {
+            const saved = localStorage.getItem('echolife_save');
+            if (saved) {
+                const data = JSON.parse(saved);
+                Object.assign(game, data);
+                return true;
+            }
+            return false;
+        }
+
+        function checkForSave() {
+            if (loadGame()) {
+                document.getElementById('newGameSection').style.display = 'none';
+                document.getElementById('continueSection').style.display = 'block';
+                document.getElementById('savedName').textContent = game.name;
+                document.getElementById('savedAge').textContent = game.age;
+                return true;
+            }
+            return false;
+        }
+
+        function continueGame() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('topBar').style.display = 'flex';
+            document.getElementById('mainContainer').style.display = 'block';
+            document.getElementById('bottomNav').style.display = 'block';
+            
+            updateDisplay();
+            loadAgeEvents();
+            unlockFeatures();
+            
+            showNotification('Welcome Back', `Continuing life as ${game.name}, Age ${game.age}`);
+        }
+
+        function resetGame() {
+            if (confirm('Are you sure? This will delete your current life and start fresh.')) {
+                localStorage.removeItem('echolife_save');
+                location.reload();
+            }
+        }
+
+        function showExport() {
+            const saveData = localStorage.getItem('echolife_save');
+            const encoded = btoa(saveData);
+            document.getElementById('exportCodeDisplay').textContent = encoded;
+            document.getElementById('exportModal').style.display = 'flex';
+        }
+
+        function closeExport() {
+            document.getElementById('exportModal').style.display = 'none';
+        }
+
+        function copySaveCode() {
+            const code = document.getElementById('exportCodeDisplay').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                showNotification('Copied', 'Save code copied to clipboard!');
+            });
+        }
+
+        function showImport() {
+            document.getElementById('importModal').style.display = 'flex';
+        }
+
+        function closeImport() {
+            document.getElementById('importModal').style.display = 'none';
+        }
+
+        function importSave() {
+            const code = document.getElementById('importCode').value.trim();
+            if (!code) return;
+            
+            try {
+                const decoded = atob(code);
+                localStorage.setItem('echolife_save', decoded);
+                location.reload();
+            } catch (e) {
+                alert('Invalid save code. Please check and try again.');
+            }
+        }
+
+        // CORE GAME FUNCTIONS
+
+        function startGame() {
+            const nameInput = document.getElementById('characterNameInput').value.trim();
+            const locationInput = document.getElementById('startLocation').value;
+            
+            if (!nameInput) {
+                showNotification('Error', 'Please enter a name');
+                return;
+            }
+            
+            game.name = nameInput;
+            game.location = locationInput;
+            
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('topBar').style.display = 'flex';
+            document.getElementById('mainContainer').style.display = 'block';
+            document.getElementById('bottomNav').style.display = 'block';
+            
+            updateDisplay();
+            loadAgeEvents();
+            addToTimeline('Born', `Welcome to the world in ${game.location}`);
+            saveGame();
+        }
+
+        function updateDisplay() {
+            document.getElementById('displayName').textContent = game.name;
+            document.getElementById('displayAge').textContent = game.age;
+            document.getElementById('displayLocation').textContent = game.location;
+            document.getElementById('displayMoney').textContent = formatMoney(game.money);
+            document.getElementById('ageBadge').textContent = `Age ${game.age}`;
+        }
+
+        function formatMoney(amount) {
+            return '$' + Math.max(0, amount).toLocaleString();
+        }
+
+        function loadAgeEvents() {
+            const events = lifeEvents[game.age];
+            if (events && events.length > 0) {
+                const event = events[0];
+                game.currentEvent = event;
+                document.getElementById('eventTitle').textContent = event.title;
+                document.getElementById('eventDescription').textContent = event.description;
+                
+                const container = document.getElementById('decisionsContainer');
+                container.innerHTML = '';
+                
+                event.choices.forEach(choice => {
+                    const btn = document.createElement('button');
+                    btn.className = 'decision-btn';
+                    btn.onclick = () => makeChoice(choice.id);
+                    btn.innerHTML = `
+                        <div class="decision-icon">${getIconForChoice(choice.id)}</div>
+                        <div class="decision-text">
+                            <div class="decision-title">${choice.title}</div>
+                            <div class="decision-desc">${choice.desc}</div>
+                        </div>
+                    `;
+                    container.appendChild(btn);
+                });
+            } else {
+                generateGenericEvent();
+            }
+        }
+
+        function getIconForChoice(choiceId) {
+            const icons = {
+                cry: '👶', quiet: '😌', walk: '🚶', crawl: '🐛',
+                speak: '🗣️', observe: '👀', share: '🤝', lead: '👑',
+                create: '🎨', play: '⚽', excited: '📚', nervous: '😰',
+                read: '📖', balance: '⚖️', compete: '🏆', skip: '🏖️',
+                talk: '💬', new: '👋', excel: '📈', moderate: '😊',
+                sport: '🏃', art: '🎭', journal: '📔', social: '🎉',
+                mentor: '👨‍🏫', prepare: '📚', reinvent: '✨', focus: '🎯',
+                confess: '💌', wait: '⏰', job: '💰', study: '🎓',
+                drive: '🚗', delay: '⏳', prestige: '🎓', safe: '🛡️',
+                university: '🎓', work: '💼', travel: '✈️', productive: '💪', relax: '😌'
+            };
+            return icons[choiceId] || '⭐';
+        }
+
+        function generateGenericEvent() {
+            const generics = [
+                { title: "Another Year", description: `Life continues at age ${game.age}. You wake up, go through your routines, and wonder what the future holds.`, choices: [
+                    { id: 'productive', title: "Be productive", desc: "Work on self-improvement", effects: { discipline: 5, smarts: 3 } },
+                    { id: 'relax', title: "Take it easy", desc: "Rest and recharge", effects: { mentalHealth: 5, happiness: 5 } }
+                ]}
+            ];
+            
+            const event = generics[0];
+            game.currentEvent = event;
+            document.getElementById('eventTitle').textContent = event.title;
+            document.getElementById('eventDescription').textContent = event.description;
+            
+            const container = document.getElementById('decisionsContainer');
+            container.innerHTML = '';
+            
+            event.choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'decision-btn';
+                btn.onclick = () => makeChoice(choice.id);
+                btn.innerHTML = `
+                    <div class="decision-icon">${getIconForChoice(choice.id)}</div>
+                    <div class="decision-text">
+                        <div class="decision-title">${choice.title}</div>
+                        <div class="decision-desc">${choice.desc}</div>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function makeChoice(choiceId) {
+            const event = game.currentEvent;
+            if (!event) return;
+            
+            const choice = event.choices.find(c => c.id === choiceId);
+            if (!choice) return;
+            
+            if (choice.effects) {
+                Object.entries(choice.effects).forEach(([key, value]) => {
+                    if (game[key] !== undefined) {
+                        game[key] += value;
+                        if (['happiness', 'health', 'smarts', 'looks', 'mentalHealth', 'discipline', 'confidence', 'kindness', 'ambition'].includes(key)) {
+                            game[key] = Math.max(0, Math.min(100, game[key]));
+                        }
+                    }
+                });
+            }
+            
+            if (choiceId === 'university') {
+                game.isStudying = true;
+                game.educationLevel = 'University';
+                showUniversitySelection();
+                return;
+            }
+            
+            if (choiceId === 'work') {
+                showJobSelection('entry');
+                return;
+            }
+            
+            if (choiceId === 'travel') {
+                addToTimeline('Gap Year', 'Traveled the world before settling down');
+            }
+            
+            showNotification('Choice Made', choice.title);
+            updateDisplay();
+            saveGame();
+            
+            const buttons = document.querySelectorAll('.decision-btn');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+            });
+        }
+
+        function ageUp() {
+            if (game.age >= 18 && game.salary > 0) {
+                game.money += game.salary;
+                showNotification('Salary', `Earned ${formatMoney(game.salary)} this year`);
+            }
+            
+            if (game.age >= 18) {
+                const expenses = calculateExpenses();
+                game.money -= expenses;
+                if (expenses > 0) {
+                    showNotification('Expenses', `Paid ${formatMoney(expenses)} in living costs`);
+                }
+            }
+            
+            if (Math.random() < 0.3 && game.age > 0) {
+                triggerRandomEvent();
+            }
+            
+            game.mentalHealth -= game.stressLevel * 0.1;
+            game.mentalHealth = Math.max(0, Math.min(100, game.mentalHealth));
+            
+            game.age++;
+            
+            if (game.isStudying && game.age >= 22) {
+                game.isStudying = false;
+                game.educationLevel = game.universityMajor || 'University Graduate';
+                addToTimeline('Graduated', `Completed degree in ${game.educationLevel}`);
+                showNotification('Graduation', 'You completed university!');
+            }
+            
+            unlockFeatures();
+            loadAgeEvents();
+            updateDisplay();
+            saveGame();
+            
+            const buttons = document.querySelectorAll('.decision-btn');
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            });
+            
+            document.getElementById('eventCard').classList.remove('fade-in');
+            void document.getElementById('eventCard').offsetWidth;
+            document.getElementById('eventCard').classList.add('fade-in');
+        }
+
+        function calculateExpenses() {
+            let expenses = 0;
+            if (game.age >= 18) {
+                expenses += 12000;
+                if (game.properties.length > 0) expenses += 5000;
+                if (game.cars.length > 0) expenses += 3000;
+            }
+            return expenses;
+        }
+
+        function triggerRandomEvent() {
+            const event = randomEvents[Math.floor(Math.random() * randomEvents.length)];
+            const result = event.effect();
+            showNotification(event.title, `${event.text} ${result}`);
+            addToTimeline(event.title, event.text);
+        }
+
+        function unlockFeatures() {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                const minAge = parseInt(item.getAttribute('data-min-age'));
+                if (game.age >= minAge && item.classList.contains('locked')) {
+                    item.classList.remove('locked');
+                    const lockIcon = item.querySelector('.lock-icon');
+                    if (lockIcon) lockIcon.style.display = 'none';
+                }
+            });
+        }
+
+        function addToTimeline(event, description) {
+            game.timeline.unshift({ age: game.age, event, description });
+        }
+
+        function showNotification(title, text) {
+            const notif = document.getElementById('notification');
+            document.getElementById('notifTitle').textContent = title;
+            document.getElementById('notifText').textContent = text;
+            notif.classList.add('show');
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 3000);
+        }
+
+        // Tab System
+        function showTab(tabName) {
+            if (tabName === 'life') {
+                closeModal();
+                return;
+            }
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.getElementById(`nav-${tabName}`).classList.add('active');
+            
+            const modal = document.getElementById('modalOverlay');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+            
+            modal.classList.add('active');
+            
+            switch(tabName) {
+                case 'stats':
+                    title.textContent = 'Life Statistics';
+                    renderStats(body);
+                    break;
+                case 'timeline':
+                    title.textContent = 'Life Timeline';
+                    renderTimeline(body);
+                    break;
+                case 'phone':
+                    title.textContent = 'Smartphone';
+                    renderPhone(body);
+                    break;
+                case 'education':
+                    title.textContent = 'Education';
+                    renderEducation(body);
+                    break;
+                case 'career':
+                    title.textContent = 'Career';
+                    renderCareer(body);
+                    break;
+                case 'assets':
+                    title.textContent = 'Assets';
+                    renderAssets(body);
+                    break;
+                case 'family':
+                    title.textContent = 'Family';
+                    renderFamily(body);
+                    break;
+                case 'activities':
+                    title.textContent = 'Activities';
+                    renderActivities(body);
+                    break;
+                default:
+                    title.textContent = tabName.charAt(0).toUpperCase() + tabName.slice(1);
+                    body.innerHTML = '<div class="empty-state"><div class="empty-icon">🚧</div><p>Coming soon...</p></div>';
+            }
+        }
+
+        function closeModal(event) {
+            if (!event || event.target.id === 'modalOverlay' || event.target.classList.contains('close-btn')) {
+                document.getElementById('modalOverlay').classList.remove('active');
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.getElementById('nav-life').classList.add('active');
+            }
+        }
+
+        // Render Functions
+        function renderStats(container) {
+            const stats = [
+                { name: 'Health', value: game.health, class: 'health' },
+                { name: 'Happiness', value: game.happiness, class: 'happiness' },
+                { name: 'Smarts', value: game.smarts, class: 'smarts' },
+                { name: 'Looks', value: game.looks, class: 'looks' },
+                { name: 'Mental Health', value: game.mentalHealth, class: 'mental' },
+                { name: 'Stress Level', value: game.stressLevel, class: 'stress' }
+            ];
+            
+            const personality = [
+                { name: 'Discipline', value: game.discipline },
+                { name: 'Confidence', value: game.confidence },
+                { name: 'Kindness', value: game.kindness },
+                { name: 'Ambition', value: game.ambition }
+            ];
+            
+            let html = '<div class="stats-grid">';
+            stats.forEach(stat => {
+                html += `
+                    <div class="stat-item">
+                        <div class="stat-header">
+                            <span class="stat-name">${stat.name}</span>
+                            <span class="stat-value">${Math.round(stat.value)}%</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill ${stat.class}" style="width: ${stat.value}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            html += '<h3 style="margin: 2rem 0 1rem; font-family: Cormorant Garamond; font-size: 1.5rem;">Hidden Traits</h3>';
+            html += '<div class="stats-grid">';
+            personality.forEach(trait => {
+                html += `
+                    <div class="stat-item">
+                        <div class="stat-header">
+                            <span class="stat-name">${trait.name}</span>
+                            <span class="stat-value">${Math.round(trait.value)}%</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill smarts" style="width: ${trait.value}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            html += `
+                <div style="margin-top: 2rem; padding: 1.5rem; background: var(--bg-cream); border-radius: 16px;">
+                    <h4 style="margin-bottom: 1rem; color: var(--text-secondary);">Current Status</h4>
+                    <p><strong>Education:</strong> ${game.educationLevel}</p>
+                    <p><strong>Job:</strong> ${game.jobTitle}</p>
+                    <p><strong>Salary:</strong> ${formatMoney(game.salary)}/year</p>
+                    <p><strong>Relationship:</strong> ${game.relationshipStatus}</p>
+                    <p><strong>Credit Score:</strong> ${game.creditScore}</p>
+                </div>
+            `;
+            
+            html += `
+                <div style="margin-top: 2rem; text-align: center;">
+                    <button class="action-btn" onclick="saveGame(); showNotification('Saved', 'Progress saved!')">💾 Save Now</button>
+                    <button class="action-btn secondary" onclick="showExport()" style="margin-left: 0.5rem;">📤 Export Code</button>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function renderTimeline(container) {
+            if (game.timeline.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-icon">📅</div><p>No events recorded yet...</p></div>';
+                return;
+            }
+            
+            let html = '<div class="timeline">';
+            game.timeline.forEach(item => {
+                html += `
+                    <div class="timeline-item">
+                        <div class="timeline-age">Age ${item.age}</div>
+                        <div class="timeline-event">${item.event}</div>
+                        <div class="timeline-desc">${item.description}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function renderPhone(container) {
+            let html = `
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="phone-status">
+                            <span>${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                            <span>📶 5G 🔋</span>
+                        </div>
+                        <div class="phone-apps">
+            `;
+            
+            const apps = [
+                { id: 'whatsapp', name: 'WhatsApp', icon: '💬', class: 'whatsapp', minAge: 13 },
+                { id: 'contacts', name: 'Contacts', icon: '👥', class: 'contacts', minAge: 13 },
+                { id: 'social', name: 'Social', icon: '📷', class: 'social', minAge: 13 },
+                { id: 'bank', name: 'Bank', icon: '💰', class: 'bank', minAge: 18 },
+                { id: 'shop', name: 'Shop', icon: '🛍️', class: 'shop', minAge: 18 },
+                { id: 'cars', name: 'Cars', icon: '🚗', class: 'cars', minAge: 18 },
+                { id: 'property', name: 'Property', icon: '🏠', class: 'property', minAge: 18 },
+                { id: 'invest', name: 'Invest', icon: '📈', class: 'invest', minAge: 18 },
+                { id: 'travel', name: 'Travel', icon: '✈️', class: 'travel', minAge: 18 },
+                { id: 'dating', name: 'Dating', icon: '❤️', class: 'dating', minAge: 18 }
+            ];
+            
+            apps.forEach(app => {
+                const locked = game.age < app.minAge;
+                html += `
+                    <div class="phone-app ${locked ? 'app-locked' : ''}" onclick="${locked ? '' : `openApp('${app.id}')`}">
+                        <div class="app-icon ${app.class}">${app.icon}</div>
+                        <div class="app-name">${app.name}</div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function openApp(appId) {
+            const body = document.getElementById('modalBody');
+            const title = document.getElementById('modalTitle');
+            
+            switch(appId) {
+                case 'whatsapp':
+                    title.textContent = 'WhatsApp';
+                    renderWhatsApp(body);
+                    break;
+                case 'bank':
+                    title.textContent = 'Banking';
+                    renderBank(body);
+                    break;
+                case 'shop':
+                    title.textContent = 'Shopping';
+                    renderShop(body);
+                    break;
+                case 'dating':
+                    title.textContent = 'Dating';
+                    renderDating(body);
+                    break;
+                case 'cars':
+                    title.textContent = 'Cars';
+                    renderCars(body);
+                    break;
+                case 'property':
+                    title.textContent = 'Property';
+                    renderProperty(body);
+                    break;
+                default:
+                    title.textContent = appId.charAt(0).toUpperCase() + appId.slice(1);
+                    body.innerHTML = '<div class="empty-state"><div class="empty-icon">📱</div><p>App under development...</p></div>';
+            }
+        }
+
+        function renderWhatsApp(container) {
+            if (game.contacts.length === 0) {
+                game.contacts = [
+                    { name: 'Mom', relationship: 95, type: 'family' },
+                    { name: 'Dad', relationship: 90, type: 'family' },
+                    { name: 'Best Friend', relationship: 80, type: 'friend' }
+                ];
+            }
+            
+            let html = '<div class="item-list">';
+            game.contacts.forEach(contact => {
+                html += `
+                    <div class="list-item" onclick="chatWith('${contact.name}')" style="cursor: pointer;">
+                        <div class="item-info">
+                            <h4>${contact.name}</h4>
+                            <div class="relationship-meter">
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: ${contact.relationship}%"></div>
+                                </div>
+                                <span class="meter-value">${contact.relationship}%</span>
+                            </div>
+                        </div>
+                        <span style="color: var(--gold-primary);">💬</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            html += `
+                <div style="margin-top: 2rem; text-align: center;">
+                    <button class="action-btn" onclick="addRandomContact()">Add New Contact</button>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function chatWith(contactName) {
+            const contact = game.contacts.find(c => c.name === contactName);
+            if (!contact) return;
+            
+            const messages = [
+                "Hey! How are you doing today? 👋",
+                "Did you hear about what happened yesterday? 😮",
+                "Want to hang out this weekend? 🎉",
+                "I've been thinking about you... 💭",
+                "Can you help me with something? 🤔"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            showNotification('New Message', `${contactName}: ${randomMessage}`);
+            
+            contact.relationship = Math.min(100, contact.relationship + 5);
+            renderWhatsApp(document.getElementById('modalBody'));
+            saveGame();
+        }
+
+        function addRandomContact() {
+            const names = ['Alex', 'Jordan', 'Taylor', 'Morgan', 'Casey', 'Riley'];
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            
+            if (!game.contacts.find(c => c.name === randomName)) {
+                game.contacts.push({
+                    name: randomName,
+                    relationship: 50,
+                    type: 'friend'
+                });
+                showNotification('New Contact', `Added ${randomName} to contacts`);
+                renderWhatsApp(document.getElementById('modalBody'));
+                saveGame();
+            } else {
+                showNotification('Info', 'You already know this person');
+            }
+        }
+
+        function renderBank(container) {
+            let html = `
+                <div style="text-align: center; padding: 2rem; background: var(--gold-light); border-radius: 16px; margin-bottom: 2rem;">
+                    <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Current Balance</div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--gold-dark);">${formatMoney(game.money)}</div>
+                </div>
+                
+                <h3 style="margin-bottom: 1rem;">Quick Actions</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <button class="action-btn" onclick="bankAction('save')">Save $1000</button>
+                    <button class="action-btn secondary" onclick="bankAction('withdraw')">Withdraw</button>
+                </div>
+                
+                <h3 style="margin-bottom: 1rem;">Account Details</h3>
+                <div class="item-list">
+                    <div class="list-item">
+                        <div class="item-info">
+                            <h4>Credit Score</h4>
+                            <p>Financial health rating</p>
+                        </div>
+                        <span class="item-price">${game.creditScore}</span>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-info">
+                            <h4>Annual Interest</h4>
+                            <p>Savings account yield</p>
+                        </div>
+                        <span class="item-price">2.5%</span>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function bankAction(action) {
+            if (action === 'save') {
+                if (game.money >= 1000) {
+                    game.money -= 1000;
+                    showNotification('Bank', 'Saved $1,000 to savings');
+                } else {
+                    showNotification('Error', 'Insufficient funds');
+                }
+            } else {
+                showNotification('Bank', 'Withdrawal feature coming soon');
+            }
+            updateDisplay();
+            saveGame();
+            renderBank(document.getElementById('modalBody'));
+        }
+
+        function renderShop(container) {
+            const items = [
+                { name: 'Smartphone', price: 999, effect: 'happiness +5' },
+                { name: 'Laptop', price: 1500, effect: 'smarts +5' },
+                { name: 'Gym Membership', price: 500, effect: 'health +10' },
+                { name: 'Books', price: 200, effect: 'smarts +3' },
+                { name: 'New Clothes', price: 300, effect: 'looks +5' },
+                { name: 'Therapy Session', price: 150, effect: 'mentalHealth +10' }
+            ];
+            
+            let html = '<div class="item-list">';
+            items.forEach(item => {
+                html += `
+                    <div class="list-item" onclick="buyItem('${item.name}', ${item.price}, '${item.effect}')">
+                        <div class="item-info">
+                            <h4>${item.name}</h4>
+                            <p>${item.effect}</p>
+                        </div>
+                        <span class="item-price">${formatMoney(item.price)}</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function buyItem(name, price, effect) {
+            if (game.money >= price) {
+                game.money -= price;
+                
+                const [stat, value] = effect.split(' +');
+                if (game[stat] !== undefined) {
+                    game[stat] += parseInt(value);
+                    game[stat] = Math.min(100, game[stat]);
+                }
+                
+                showNotification('Purchase', `Bought ${name} for ${formatMoney(price)}`);
+                updateDisplay();
+                addToTimeline('Purchase', `Bought ${name}`);
+                saveGame();
+            } else {
+                showNotification('Error', 'Not enough money!');
+            }
+        }
+
+        function renderDating(container) {
+            if (game.relationshipStatus !== 'Single') {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">💕</div>
+                        <h3>You're ${game.relationshipStatus}!</h3>
+                        <p>Current partner: ${game.partner || 'Unknown'}</p>
+                        <button class="action-btn" style="margin-top: 1rem;" onclick="breakUp()">Break Up</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            const prospects = [
+                { name: 'Alex', age: game.age, compatibility: 85, looks: 80 },
+                { name: 'Jordan', age: game.age - 1, compatibility: 70, looks: 90 },
+                { name: 'Taylor', age: game.age + 1, compatibility: 90, looks: 75 }
+            ];
+            
+            let html = '<h3 style="margin-bottom: 1rem;">Potential Matches</h3><div class="item-list">';
+            prospects.forEach(person => {
+                html += `
+                    <div class="list-item" onclick="startDating('${person.name}')">
+                        <div class="item-info">
+                            <h4>${person.name}, ${person.age}</h4>
+                            <p>Compatibility: ${person.compatibility}% | Attractiveness: ${person.looks}%</p>
+                        </div>
+                        <button class="action-btn" style="width: auto; padding: 0.5rem 1rem;">Date</button>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function startDating(name) {
+            game.relationshipStatus = 'Dating';
+            game.partner = name;
+            game.happiness += 20;
+            showNotification('New Relationship', `You're now dating ${name}!`);
+            addToTimeline('New Relationship', `Started dating ${name}`);
+            saveGame();
+            renderDating(document.getElementById('modalBody'));
+        }
+
+        function breakUp() {
+            game.relationshipStatus = 'Single';
+            game.partner = null;
+            game.happiness -= 15;
+            game.mentalHealth -= 10;
+            showNotification('Break Up', 'You are now single');
+            addToTimeline('Break Up', 'Relationship ended');
+            saveGame();
+            renderDating(document.getElementById('modalBody'));
+        }
+
+        function renderCars(container) {
+            const cars = [
+                { name: 'Used Sedan', price: 8000, maintenance: 2000 },
+                { name: 'New Compact', price: 25000, maintenance: 1500 },
+                { name: 'Sports Car', price: 60000, maintenance: 5000 },
+                { name: 'Luxury SUV', price: 120000, maintenance: 8000 }
+            ];
+            
+            let html = '<div class="item-list">';
+            cars.forEach(car => {
+                const owned = game.cars.includes(car.name);
+                html += `
+                    <div class="list-item" style="${owned ? 'opacity: 0.5;' : ''}">
+                        <div class="item-info">
+                            <h4>${car.name} ${owned ? '(Owned)' : ''}</h4>
+                            <p>Maintenance: ${formatMoney(car.maintenance)}/year</p>
+                        </div>
+                        ${owned ? '<span>✓</span>' : `<button class="action-btn" onclick="buyCar('${car.name}', ${car.price}, ${car.maintenance})">Buy</button>`}
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function buyCar(name, price, maintenance) {
+            if (game.money >= price) {
+                game.money -= price;
+                game.cars.push(name);
+                showNotification('Purchase', `Bought ${name}`);
+                addToTimeline('New Car', `Purchased ${name}`);
+                saveGame();
+                renderCars(document.getElementById('modalBody'));
+            } else {
+                showNotification('Error', 'Cannot afford this car');
+            }
+        }
+
+        function renderProperty(container) {
+            const properties = [
+                { name: 'Studio Apartment', price: 150000, rent: 12000 },
+                { name: 'Suburban House', price: 350000, rent: 0 },
+                { name: 'City Condo', price: 500000, rent: 24000 },
+                { name: 'Luxury Villa', price: 2000000, rent: 100000 }
+            ];
+            
+            let html = '<div class="item-list">';
+            properties.forEach(prop => {
+                const owned = game.properties.includes(prop.name);
+                html += `
+                    <div class="list-item" style="${owned ? 'opacity: 0.5;' : ''}">
+                        <div class="item-info">
+                            <h4>${prop.name} ${owned ? '(Owned)' : ''}</h4>
+                            <p>${prop.rent > 0 ? 'Potential rent: ' + formatMoney(prop.rent) + '/year' : 'Family home'}</p>
+                        </div>
+                        ${owned ? '<span>✓</span>' : `<button class="action-btn" onclick="buyProperty('${prop.name}', ${prop.price})">Buy</button>`}
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function buyProperty(name, price) {
+            if (game.money >= price) {
+                game.money -= price;
+                game.properties.push(name);
+                showNotification('Purchase', `Bought ${name}`);
+                addToTimeline('New Property', `Purchased ${name}`);
+                saveGame();
+                renderProperty(document.getElementById('modalBody'));
+            } else {
+                showNotification('Error', 'Cannot afford this property. Try getting a mortgage (feature coming soon).');
+            }
+        }
+
+        function renderEducation(container) {
+            let html = `
+                <div style="background: var(--bg-cream); padding: 1.5rem; border-radius: 16px; margin-bottom: 2rem;">
+                    <h4>Current Education</h4>
+                    <p style="font-size: 1.2rem; font-weight: 600; margin-top: 0.5rem;">${game.educationLevel}</p>
+                    ${game.gpa > 0 ? `<p>GPA: ${game.gpa.toFixed(1)}</p>` : ''}
+                    ${game.universityMajor ? `<p>Major: ${game.universityMajor}</p>` : ''}
+                </div>
+            `;
+            
+            if (game.age >= 18 && !game.isStudying && game.educationLevel !== 'University Graduate') {
+                html += `
+                    <h3 style="margin-bottom: 1rem;">Higher Education Options</h3>
+                    <button class="action-btn" onclick="showUniversitySelection()" style="width: 100%; margin-bottom: 1rem;">
+                        Apply to University
+                    </button>
+                `;
+            }
+            
+            if (game.isStudying) {
+                html += `
+                    <div style="text-align: center; padding: 2rem;">
+                        <div class="empty-icon">🎓</div>
+                        <p>Currently studying... (${22 - game.age} years remaining)</p>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+
+        function showUniversitySelection() {
+            const body = document.getElementById('modalBody');
+            const title = document.getElementById('modalTitle');
+            title.textContent = 'Select Major';
+            
+            let html = '<div class="item-list">';
+            universityMajors.forEach(major => {
+                const canApply = game.smarts >= major.smartsReq;
+                html += `
+                    <div class="list-item" style="${!canApply ? 'opacity: 0.5;' : ''}">
+                        <div class="item-info">
+                            <h4>${major.name}</h4>
+                            <p>Starting salary: ${formatMoney(major.salary)} | Requires: ${major.smartsReq}% smarts</p>
+                        </div>
+                        ${canApply ? `<button class="action-btn" onclick="selectMajor('${major.name}')">Select</button>` : '<span>🔒</span>'}
+                    </div>
+                `;
+            });
+            html += '</div>';
+            body.innerHTML = html;
+        }
+
+        function selectMajor(majorName) {
+            game.universityMajor = majorName;
+            game.isStudying = true;
+            game.educationLevel = 'University';
+            showNotification('University', `Accepted! Major: ${majorName}`);
+            addToTimeline('University', `Started studying ${majorName}`);
+            saveGame();
+            closeModal();
+        }
+
+        function renderCareer(container) {
+            let html = `
+                <div style="background: var(--bg-cream); padding: 1.5rem; border-radius: 16px; margin-bottom: 2rem;">
+                    <h4>Current Job</h4>
+                    <p style="font-size: 1.2rem; font-weight: 600; margin-top: 0.5rem;">${game.jobTitle}</p>
+                    <p>Salary: ${formatMoney(game.salary)}/year</p>
+                </div>
+            `;
+            
+            if (game.age >= 13 && game.salary === 0) {
+                html += `<h3 style="margin-bottom: 1rem;">Available Jobs</h3>`;
+                
+                if (game.age < 18) {
+                    html += '<div class="item-list">';
+                    jobs.partTime.forEach(job => {
+                        html += `
+                            <div class="list-item" onclick="takeJob('${job.title}', ${job.salary})">
+                                <div class="item-info">
+                                    <h4>${job.title}</h4>
+                                    <p>Stress level: ${job.stress}</p>
+                                </div>
+                                <span class="item-price">${formatMoney(job.salary)}</span>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                } else {
+                    html += '<button class="action-btn" onclick="showJobSelection(\'entry\')" style="width: 100%;">Browse Jobs</button>';
+                }
+            }
+            
+            container.innerHTML = html;
+        }
+
+        function showJobSelection(type) {
+            const body = document.getElementById('modalBody');
+            const title = document.getElementById('modalTitle');
+            title.textContent = 'Select Job';
+            
+            let jobList = type === 'entry' ? jobs.entry : jobs.mid;
+            
+            let html = '<div class="item-list">';
+            jobList.forEach(job => {
+                html += `
+                    <div class="list-item" onclick="takeJob('${job.title}', ${job.salary})">
+                        <div class="item-info">
+                            <h4>${job.title}</h4>
+                            <p>Stress level: ${job.stress}</p>
+                        </div>
+                        <span class="item-price">${formatMoney(job.salary)}</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            body.innerHTML = html;
+        }
+
+        function takeJob(title, salary) {
+            game.jobTitle = title;
+            game.salary = salary;
+            showNotification('New Job', `You're now working as ${title}`);
+            addToTimeline('New Job', `Started as ${title}`);
+            saveGame();
+            renderCareer(document.getElementById('modalBody'));
+            updateDisplay();
+        }
+
+        function renderAssets(container) {
+            let html = '<h3 style="margin-bottom: 1rem;">Properties</h3>';
+            
+            if (game.properties.length === 0) {
+                html += '<p style="color: var(--text-muted); margin-bottom: 2rem;">No properties owned</p>';
+            } else {
+                html += '<div class="item-list">';
+                game.properties.forEach(prop => {
+                    html += `
+                        <div class="list-item">
+                            <div class="item-info">
+                                <h4>${prop}</h4>
+                                <p>Owned property</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+            
+            html += '<h3 style="margin: 2rem 0 1rem;">Vehicles</h3>';
+            
+            if (game.cars.length === 0) {
+                html += '<p style="color: var(--text-muted); margin-bottom: 2rem;">No cars owned</p>';
+            } else {
+                html += '<div class="item-list">';
+                game.cars.forEach(car => {
+                    html += `
+                        <div class="list-item">
+                            <div class="item-info">
+                                <h4>${car}</h4>
+                                <p>Owned vehicle</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+            
+            html += `
+                <div style="margin-top: 2rem; text-align: center;">
+                    <button class="action-btn" onclick="showTab('phone')">Browse Market</button>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function renderFamily(container) {
+            let html = `
+                <div style="background: var(--bg-cream); padding: 1.5rem; border-radius: 16px; margin-bottom: 2rem;">
+                    <h4>Parents</h4>
+                    <p>Mom - Relationship: 95%</p>
+                    <p>Dad - Relationship: 90%</p>
+                </div>
+            `;
+            
+            if (game.relationshipStatus !== 'Single') {
+                html += `
+                    <div style="background: var(--gold-light); padding: 1.5rem; border-radius: 16px; margin-bottom: 2rem;">
+                        <h4>Partner</h4>
+                        <p style="font-size: 1.2rem; font-weight: 600;">${game.partner}</p>
+                        <p>Status: ${game.relationshipStatus}</p>
+                    </div>
+                `;
+            }
+            
+            if (game.children.length > 0) {
+                html += `<h3 style="margin-bottom: 1rem;">Children</h3><div class="item-list">`;
+                game.children.forEach(child => {
+                    html += `
+                        <div class="list-item">
+                            <div class="item-info">
+                                <h4>${child.name}</h4>
+                                <p>Age: ${child.age}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            } else if (game.age >= 25 && game.relationshipStatus === 'Married') {
+                html += `
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button class="action-btn" onclick="haveChild()">Have a Child</button>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+
+        function haveChild() {
+            const names = ['Emma', 'Liam', 'Olivia', 'Noah', 'Ava', 'Ethan'];
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            
+            game.children.push({ name: randomName, age: 0 });
+            game.happiness += 30;
+            showNotification('New Baby', `Welcome ${randomName} to the family!`);
+            addToTimeline('New Child', `Had a baby named ${randomName}`);
+            saveGame();
+            renderFamily(document.getElementById('modalBody'));
+        }
+
+        function renderActivities(container) {
+            const activities = [
+                { name: 'Exercise', effect: 'health +10, stress -5', cost: 0 },
+                { name: 'Read Books', effect: 'smarts +5', cost: 0 },
+                { name: 'Meditate', effect: 'mentalHealth +10', cost: 0 },
+                { name: 'Socialize', effect: 'happiness +10', cost: 50 },
+                { name: 'Therapy', effect: 'mentalHealth +15', cost: 150 },
+                { name: 'Vacation', effect: 'happiness +20, stress -10', cost: 2000 }
+            ];
+            
+            let html = '<div class="item-list">';
+            activities.forEach(activity => {
+                html += `
+                    <div class="list-item" onclick="doActivity('${activity.name}', '${activity.effect}', ${activity.cost})">
+                        <div class="item-info">
+                            <h4>${activity.name}</h4>
+                            <p>${activity.effect}</p>
+                        </div>
+                        <span class="item-price">${activity.cost === 0 ? 'Free' : formatMoney(activity.cost)}</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function doActivity(name, effect, cost) {
+            if (game.money >= cost) {
+                game.money -= cost;
+                
+                const effects = effect.split(', ');
+                effects.forEach(eff => {
+                    const [stat, val] = eff.split(' +');
+                    if (game[stat] !== undefined) {
+                        game[stat] += parseInt(val);
+                        game[stat] = Math.max(0, Math.min(100, game[stat]));
+                    }
+                });
+                
+                showNotification('Activity', `Did ${name}`);
+                updateDisplay();
+                saveGame();
+            } else {
+                showNotification('Error', 'Not enough money');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            checkForSave();
+        });
+    </script>
+</body>
+</html>
