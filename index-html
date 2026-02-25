@@ -23,9 +23,6 @@
             --text-secondary: #6B6B6B;
             --text-muted: #9B9B9B;
             --border-light: #E8E6E1;
-            --success: #2D5A4A;
-            --danger: #8B3A3A;
-            --warning: #B8860B;
             --shadow-soft: 0 4px 20px rgba(0,0,0,0.05);
             --shadow-medium: 0 8px 32px rgba(0,0,0,0.08);
         }
